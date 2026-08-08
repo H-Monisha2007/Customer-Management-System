@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  nexus-crm:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}
+        VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY}
+    container_name: nexus_crm_app
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    env_file:
+      - .env
